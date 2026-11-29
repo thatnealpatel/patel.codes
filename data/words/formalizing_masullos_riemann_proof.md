@@ -4,14 +4,14 @@
 
 *The views and opinions expressed in this post are
 strictly my own: They do not reflect any official
-policy, position, or endoresement of my employer.*
+policy, position, or endorsement of my employer.*
 
 ## Motivations
 
 I have long been fascinated by prime numbers (see
 my homepage's list of things I particularly enjoy).
-It started around 15 years ago when I saw that the
-sum of all natural numbers is $-\frac{1}{12}$.
+It started around 15 years ago when I first saw the 
+claim that the natural numbers sum to $-\frac{1}{12}$.
 
 This clickbait fact led me to YouTube which eventually
 introduced me to the [Riemann Zeta Function](https://en.wikipedia.org/wiki/Riemann_zeta_function):
@@ -25,9 +25,9 @@ $$
 \cdots \qquad (\Re(s) > 1)
 $$
 
-Now, I called it "clickbait" because it is not
-the traditional infinte sum you imagine, it is
-merely evaluating:
+Now, I called it "clickbait" because the ordinary
+sum diverges. It is the analytic continuation of
+the zeta function that gives:
 
 $$
 \zeta(-1) = -\frac{1}{12}
@@ -61,7 +61,7 @@ I push results as they develop. When I have the
 time, I write them up and post them under the
 [**Proofs** heading on my homepage](/).
 
-My interest in maths has led me down of a path
+My interest in maths has led me down a path
 of experimenting and writing many different types
 of programs: For example, I grew frustrated with
 how Claude Code operates for research work, so
@@ -82,10 +82,9 @@ the agentic coding harness: [`patel.codes/godel`](https://pkg.go.dev/patel.codes
 which is named after one of my favorite mathematicians.
 
 When I saw Masullo's announcement, I wanted to
-back the "little guy" so-to-speak. I'm never
-going to solve this problem, but I figured I could
-perhaps help accelerate the acceptance of a the
-human-authored solution.
+back the "little guy" so to speak. 
+I wanted the human-authored proof to work, and
+checking it was something I could do *now*.
 
 It was significantly more comprehensible, and at
 the time, there was significant doubt of the timeline
@@ -121,13 +120,6 @@ some human expert attention. The latter, while
 usually routine, becomes harder when the formalization
 target is a 940-page PDF that has no TeX source.
 
-I have developed a great amount of trust in my custom
-tooling and bespoke harness, and by extension, my agents.
-Because of this, I felt it appropriate to elide many of 
-the normal continuous integration tasks you find in normal
-Lean 4 projects. I simply feel confident that deferring
-them will not waste my time.
-
 Finally, the challenge and complexity of this task
 excited me. Not only does `patel.codes/godel` export
 a dead-simple interface for writing workflows in a
@@ -137,7 +129,7 @@ own source code in response to evidence it needs to
 evolve.[^3]
 
 I had spent much of the first day building an
-intuition for which parts of the manuscript to hand
+understanding for which parts of the manuscript to hand
 to my agents overnight. I had plans to focus on the
 parallel development of the earlier chapters when I
 woke up, but I surmised that they were not risky to
@@ -146,23 +138,28 @@ the development of the proof argument itself.
 Instead, the later chapters seemed to be more worth
 spending time and tokens on, especially as I slept.
 
-For 18 hours, all was quiet. The program and its
-self-described agents executed autonomously.
-
 ## Convergence
 
-The following morning, I reviewed some of the curated
-outputs and started to think that the later chapters
-might not close. After all, the manuscript was missing
-some key sections; however, the repairs were hoped to
-be routine, elementary, and/or trivial.
+The next morning, one of the notes that caught my eye
+was about the introduction. I had tasked my agents to
+look at the later chapters, but
+[page 29](https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=29)
+was where Masullo explained how to get from the trace
+formula to a statement about the zeros. One of the bounds
+he needed was supposed to follow from “simple estimates.”
+
+But
+[the calculation in my overnight log](https://github.com/thatnealpatel/grh/blob/c51b22e1e458c080fc4209feee37b3b4361af45b/.godel/obligations/trace-to-zeros.md#L14-L20)
+went the other way. Even over the rationals, an integral
+that needed to stay bounded grew without bound as the
+approximations improved. I figured it was time to find
+some mathematicians.
 
 I have been a member of the `leanprover` Zulip
 for some short time now. I stumbled across a
 thread titled
 ["Formalising Masullo's proof of GRH"](https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Formalising.20Masullo.27s.20proof.20of.20GRH/with/642314625)
 some 18 hours after starting my formalization.
-
 Eagerly, I read the thread and discovered that
 two other folks (who are mathematicians) had
 championed similar efforts:
@@ -171,10 +168,10 @@ championed similar efforts:
 
 2. https://github.com/mccorvie/riemann-masullo
 
-The former effort fizzled out due to contamination
+The Prove2Me effort fizzled out due to contamination
 of the arguments from Alpöge's proof being used to
 "repair" Masullo's manuscript. It was retired shortly
-thereafter I discovered it with following disclaimer:
+after I discovered it, with the following disclaimer:
 
 > **DANGER – DO NOT TRUST THIS PROJECT!**
 
@@ -191,40 +188,60 @@ my first message:
 > My read is that https://github.com/mccorvie/riemann-masullo is canonical for contributing. I don't want to add noise. I assume an independent project trying to close the same goal is welcome if I curate the boundary between my own project and what might be useful for `mccorvie/riemann-masullo`?
 
 A short while later, [Ryan McCorvie](https://mccorvie.org)[^5]
-reached out to me personally. He explained where he
-saw an opportunity to vendor and lift some of my
-completed formalizations and repairs. We exchanged
-a few messages, and I was beyond ecstatic to go from
-benchmarking a personal abstraction to contributing
-to the now[^6] canonical formalization[^7] of Masullo's work.
+reached out to me personally. McCorvie had been reading my repo.
+Some of my results were less general than the statements in the
+manuscript, he said, but the work he found most useful was in
+Chapters 10–13, which his project had not formalized yet.
 
-Beyond the vendored lifts, the direction I chose
-to take my project directly helped[^8] develop further
-the arguments required to collect and expose all of
-the gaps in the manuscript.
+He proposed copying proofs over with attribution once the
+prerequisite definitions were in place. He also asked me
+whether I thought that I had resolved any of the problems
+in the manuscript. I told him no. What I could offer was
+more specific: Four places where he could compare a claim
+in the paper with a result in my repository.
+
+Separately,
+[in an Appendix B pull request](https://github.com/mccorvie/riemann-masullo/pull/6071#issuecomment-7118026522),
+McCorvie recorded that a definition and three lemmas from my
+project were copied unchanged. They helped prove that,
+outside of a small exceptional set, a particular $L$-function
+could not get too close to zero. I had started the weekend
+hoping to help check a 940-page manuscript and ended up with
+four little pieces of Lean that someone else actually needed.
+How fun!
+
+Elsewhere, the [Chapter 1 proof](https://github.com/mccorvie/riemann-masullo/pull/6133)
+names the
+[two ideas it uses from my project](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/Ch01_Introduction/Sec4.lean#L15203-L15206):
+One estimate controlled the function near its zeros, and
+another let the authors choose a height where those zeros
+would not spoil the bound.
+
+Beyond these, there were a few other relevant
+ideas[^6] [^7] that I only found out made it
+in after pointing my agents at the project. All
+in all, it was wonderful to see intentional
+curation being rewarded.
 
 ## Closing thoughts
 
-In the end, this experience was beyond thrilling
-and rewarding. Open source software continues to
-be extremely special to me, and the warm welcomes
-of the folks in the `leanprover` Zulip made this
-experience all the more special.
+It was beyond thrilling to work against a clock,
+even if largely imagined. The warm welcome from
+folks in the `leanprover` Zulip was the cherry on
+top.
 
-As soon as I was sure[^9] that McCorvie's project
-would be the de-facto canonical formalization, I
-shifted my efforts towards building out more tooling[^10]
-and developing alternative mathematics at each
-critical juncture in Massulo's manuscript, starting
-with page 11.
+At the time of writing, McCorvie’s project is the
+de facto formalization[^8] and has traced Masullo's
+main claim to
+[one unresolved cancellation step](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/README.md#L296-L304).
 
-I'll continue to keep `thatnealpatel/grh` up to
-date, perhaps with a follow on `thatnealpatel/erh`
-soon.
+With his project following the manuscript theorem
+by theorem, I wanted to use mine for a different
+question: Where the printed argument didn’t work,
+what could we prove instead?
 
+So, I went back to page 11.
 
-\
-\
 \
 <br>
  
@@ -235,30 +252,23 @@ soon.
 [*Proving Kimberling's harmonic-floor conjecture*](/words/proving_a108211_harmonic_floor.html), and
 [*Refuting two prime-counting conjectures*](/words/prime_counting_counterexamples.html).
 
-[^3] As it turned out, this entire exercise taught me *a lot* about
+[^3]: As it turned out, this entire exercise taught me *a lot* about
 how difficult it is to define good self-improvement nodes in the graph.
-I plan to write this up as a standlone post at a later time.
+I plan to write this up as a standalone post at a later time.
 
-[^4] A day later (on Sunday, November 22), the project hit [the front page of HN](https://news.ycombinator.com/item?id=50605045) which grew its contributor base exponentially.
+[^4]: A day later (on Sunday, November 22), the project hit
+[the front page of HN](https://news.ycombinator.com/item?id=50605045)
+which spiked its contributor base substantially.
 
-[^5] I asked if he would be comfortable with being referenced here.
+[^5]: I asked if he would be comfortable with being referenced here.
 
-[^6] Masullo (author) and Conrad (reviewer) have since reached
-out to McCorvie to discuss how to use the formalization.
-
-[^7] For example,
-[mccorvie/riemann-masullo#6071](https://github.com/mccorvie/riemann-masullo/pull/6071#issuecomment-7117160647),
-[mccorvie/riemann-masullo#6071](https://github.com/mccorvie/riemann-masullo/pull/6071#issuecomment-7118026522),
-[mccorvie/riemann-masullo#6133](https://github.com/mccorvie/riemann-masullo/pull/6133), and
+[^6]: For example,
 [mccorvie/riemann-masullo#6389](https://github.com/mccorvie/riemann-masullo/pull/6389)
 
-[^8] For example,
+[^7]: For example,
 [disk factorization and averaging argument](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/Ch01_Introduction/Sec4.lean#L15203-L15206),
 [non-trivial character-case for global converse theorem](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/ERRATA.md#L157), and
 [zero-free disk estimate for the quartic Dirichlet zero proof](https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/ForMathlib/NumberTheory/LSeries/DirichletZeros.lean#L12-L64)
 
-[^9] From the time he reached out to me until the evening of Saturday,
-November 21, I was not yet convinced that contamination of other proofs
-arguments would be a non-issue.
-
-[^10] Some of this is already visible in my revamp of [`patel.codes/leandoc`](https://pkg.go.dev/patel.codes/leandoc); though, this deserves a post in its own right.
+[^8]: Masullo (author) and Conrad (reviewer) have since reached
+out to McCorvie to discuss how to use the formalization.
