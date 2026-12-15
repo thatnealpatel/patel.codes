@@ -19,6 +19,7 @@ on Go cryptography and security.
 
 ## Words
 
+- [Ship your garbage](./words/ship_your_garbage.html)
 - [On formalizing *The Music of the Primes*](./words/formalizing_masullos_riemann_proof.html)
 - [`gocmt` is the formatter you hate](./words/gocmt_is_the_formatter_you_hate.html)
 - [Why I stood up a private Gerrit instance](./words/private_gerrit_for_agents.html)
