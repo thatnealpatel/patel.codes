@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,10 +52,25 @@ func TestGenerateSectionIndexes(t *testing.T) {
 	const prefix = "# Test\n\n## About\n\nKeep me.\n\n"
 	const suffix = "## Galleries\n\n- Keep gallery\n\n## Connect\n\nKeep contact.\n"
 	writeTestFile(t, filepath.Join(data, "index.md"), prefix+"## Words\n\nStale words.\n\n## Proofs\n\nStale proofs.\n\n"+suffix)
+	var llms bytes.Buffer
 	for _, section := range sections {
-		if err := generateSectionIndex(data, section); err != nil {
+		if err := generateSectionIndex(data, section, &llms); err != nil {
 			t.Fatal(err)
 		}
+	}
+	const wantLinks = `
+## Words
+
+- [New](https://patel.codes/words/words-z-new.md)
+- [Old](https://patel.codes/words/words-a-old.md)
+
+## Proofs
+
+- [New](https://patel.codes/words/proofs-z-new.md)
+- [Old](https://patel.codes/words/proofs-a-old.md)
+`
+	if got := llms.String(); got != wantLinks {
+		t.Fatalf("llms.txt sections = %q, want %q", got, wantLinks)
 	}
 	want := prefix
 	for _, section := range sections {
@@ -68,7 +84,7 @@ func TestGenerateSectionIndexes(t *testing.T) {
 	// the other section and surrounding
 	// text intact.
 	for _, section := range sections {
-		if err := generateSectionIndex(data, section); err != nil {
+		if err := generateSectionIndex(data, section, new(bytes.Buffer)); err != nil {
 			t.Fatal(err)
 		}
 		if got := readTestFile(t, filepath.Join(data, "index.md")); got != want {

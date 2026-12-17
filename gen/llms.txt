@@ -1,0 +1,30 @@
+# patel.codes
+
+> Neal Patel's essays and mathematical proofs in Markdown. Blocks delimited by `:::gen` and `:::` contain LLM-generated text.
+
+## Words
+
+- [Ship your garbage](https://patel.codes/words/ship-your-garbage.md)
+- [On formalizing *The Music of the Primes*](https://patel.codes/words/formalizing-masullos-riemann-proof.md)
+- [`gocmt` is the formatter you hate](https://patel.codes/words/gocmt-is-the-formatter-you-hate.md)
+- [Why I stood up a private Gerrit instance](https://patel.codes/words/private-gerrit-for-agents.md)
+- [Read-before-write is harmful?](https://patel.codes/words/read-before-write-harmful.md)
+- [My thoughts on sandboxing agents](https://patel.codes/words/my-thoughts-on-sandboxing-agents.md)
+- [What painting and dotfiles have in common](https://patel.codes/words/what-painting-and-dotfiles-have-in-common.md)
+- [LLM disclosure on patel.codes](https://patel.codes/words/patel-codes-llm-disclosure.md)
+- [Catching LLM-induced laziness](https://patel.codes/words/catching-llm-induced-laziness.md)
+- [patel.codes is now `<noscript>`](https://patel.codes/words/rewritingpatelcodes.md)
+- [The human experience is nonlinear](https://patel.codes/words/humanexperienceisnonlinear.md)
+- [Yet another "final" configuration spec](https://patel.codes/words/marytrees.md)
+- [Don't let LLMs erode first principles thinking](https://patel.codes/words/useless-30dte-lemma.md)
+
+## Proofs
+
+- [A logarithmic bound for `A400000`](https://patel.codes/words/bounding-the-mean-height-of-a400000.md)
+- [Proving Kimberling's harmonic-floor conjecture](https://patel.codes/words/proving-a108211-harmonic-floor.md)
+- [Proving last digit conjecture in `A137098`](https://patel.codes/words/last-digit-a137098.md)
+- [Refuting two prime-counting conjectures](https://patel.codes/words/prime-counting-counterexamples.md)
+- [Drive by proof on `A014701`](https://patel.codes/words/driveby-proof-on-a014701.md)
+- [Proving `A092482`'s closed form](https://patel.codes/words/proving-a092482-closed-form.md)
+- [What I actually proved about `A051293`](https://patel.codes/words/sharpening-my-a051293-results.md)
+- [An accidentally novel combinatorics proof](https://patel.codes/words/an-accidentally-novel-combinatorics-proof-1.md)

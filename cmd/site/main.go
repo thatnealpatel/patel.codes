@@ -36,11 +36,17 @@ func main() {
 	if err := validateArticleOutputs(sections); err != nil {
 		log.Fatal(err)
 	}
+	var llms bytes.Buffer
+	llms.WriteString("# patel.codes\n\n> Neal Patel's essays and mathematical proofs in Markdown. Blocks delimited by `:::gen` and `:::` contain LLM-generated text.\n")
 	for _, section := range sections {
-		if err := generateSectionIndex(data, section); err != nil {
+		if err := generateSectionIndex(data, section, &llms); err != nil {
 			log.Fatal(err)
 		}
 	}
+	if err := os.WriteFile(filepath.Join(gen, "llms.txt"), llms.Bytes(), 0o644); err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("wrote gen/llms.txt")
 
 	src, err := os.ReadFile(filepath.Join(data, "index.md"))
 	if err != nil {
@@ -307,7 +313,9 @@ func sectionArticles(dataDir string, section articleSection) ([]articleEntry, er
 	return articles, nil
 }
 
-func generateSectionIndex(dataDir string, section articleSection) error {
+// generateSectionIndex updates the home page and appends the section's raw
+// Markdown links to llms.
+func generateSectionIndex(dataDir string, section articleSection, llms *bytes.Buffer) error {
 	articles, err := sectionArticles(dataDir, section)
 	if err != nil {
 		return err
@@ -335,11 +343,13 @@ func generateSectionIndex(dataDir string, section articleSection) error {
 	var buf bytes.Buffer
 	buf.Write(src[:start])
 	buf.WriteByte('\n')
+	fmt.Fprintf(llms, "\n## %s\n\n", section.title)
 	for _, w := range articles {
 		if strings.HasSuffix(w.file, ".draft.md") {
 			continue
 		}
 		fmt.Fprintf(&buf, "- [%s](./%s)\n", w.title, articleOutputPath(w.file))
+		fmt.Fprintf(llms, "- [%s](https://patel.codes/words/%s)\n", strings.TrimSpace(w.title), w.file)
 	}
 	buf.Write(rest[end:])
 
