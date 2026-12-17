@@ -95,10 +95,19 @@ func TestGenerateSectionPages(t *testing.T) {
 			{"drafts/" + section.name + "-hidden.html", "Hidden", "Draft body."},
 		} {
 			html := readTestFile(t, filepath.Join(gen, "words", page.path))
+			if page.title == "New" {
+				want := `<a href="/words/` + section.name + `-a-old.html" rel="prev">← Previous: <em>Old</em></a>`
+				if !strings.Contains(html, want) {
+					t.Errorf("%s missing %q", page.path, want)
+				}
+			} else if strings.Contains(html, `rel="prev"`) {
+				t.Errorf("%s has unexpected previous post link", page.path)
+			}
 			for _, want := range []string{
 				"<title>" + page.title + "</title>",
 				`<meta property="og:url" content="https://patel.codes/words/` + page.path + `">`,
 				page.body,
+				`<a href="/">↩ Home</a>`,
 			} {
 				if !strings.Contains(html, want) {
 					t.Errorf("%s/%s missing %q", section.name, page.path, want)

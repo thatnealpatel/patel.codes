@@ -3,6 +3,9 @@ body {
   margin: 3rem auto;
   padding: 0 1.5rem;
 }
+#post-nav {
+  margin-top: 2rem;
+}
 .gen {
   background: rgba(0, 173, 216, 0.05);
   padding: 0.5rem 1rem;

@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -48,7 +49,7 @@ func main() {
 
 	html, err := buildPage(src, pageMeta{
 		Title: "patel.codes",
-		URL:   "https://patel.codes/",
+		Path:  "/",
 	})
 	if err != nil {
 		log.Fatalf("building index: %v", err)
@@ -182,6 +183,10 @@ func validateArticleOutputs(sections []articleSection) error {
 
 func generateSectionPages(data, gen string, section articleSection) error {
 	srcDir := filepath.Join(data, section.name)
+	articles, err := sectionArticles(data, section)
+	if err != nil {
+		return err
+	}
 
 	sectionOutDir := filepath.Join(gen, "words")
 	draftsOutDir := filepath.Join(sectionOutDir, "drafts")
@@ -192,32 +197,26 @@ func generateSectionPages(data, gen string, section articleSection) error {
 		return err
 	}
 
-	for _, e := range section.entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") {
-			continue
-		}
-		src, err := os.ReadFile(filepath.Join(srcDir, e.Name()))
+	var previous *articleEntry
+	for _, article := range slices.Backward(articles) {
+		src, err := os.ReadFile(filepath.Join(srcDir, article.file))
 		if err != nil {
 			return err
 		}
-		title, _, err := readTitleAndDate(filepath.Join(srcDir, e.Name()))
+		meta := pageMeta{Title: article.title, Path: article.Path()}
+		if !strings.HasSuffix(article.file, ".draft.md") {
+			meta.Previous = previous
+			previous = &article
+		}
+		html, err := buildPage(src, meta)
 		if err != nil {
+			return fmt.Errorf("building %s/%s: %w", section.name, article.file, err)
+		}
+		output := articleOutputPath(article.file)
+		if err := os.WriteFile(filepath.Join(gen, filepath.FromSlash(output)), html, 0o644); err != nil {
 			return err
 		}
-
-		urlPath := articleOutputPath(e.Name())
-
-		html, err := buildPage(src, pageMeta{
-			Title: title,
-			URL:   "https://patel.codes/" + urlPath,
-		})
-		if err != nil {
-			return fmt.Errorf("building %s/%s: %w", section.name, e.Name(), err)
-		}
-		if err := os.WriteFile(filepath.Join(gen, filepath.FromSlash(urlPath)), html, 0o644); err != nil {
-			return err
-		}
-		fmt.Printf("wrote gen/%s\n", urlPath)
+		fmt.Printf("wrote gen/%s\n", output)
 	}
 
 	return nil
@@ -283,24 +282,33 @@ type articleEntry struct {
 	date  string
 }
 
-func generateSectionIndex(dataDir string, section articleSection) error {
+// sectionArticles returns articles in index order, newest first.
+func sectionArticles(dataDir string, section articleSection) ([]articleEntry, error) {
 	sectionDir := filepath.Join(dataDir, section.name)
 
 	var articles []articleEntry
 	for _, e := range section.entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") || strings.HasSuffix(e.Name(), ".draft.md") {
+		if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") {
 			continue
 		}
 		title, date, err := readTitleAndDate(filepath.Join(sectionDir, e.Name()))
 		if err != nil {
-			return err
+			return nil, err
 		}
 		articles = append(articles, articleEntry{title: title, file: e.Name(), date: date})
 	}
 
-	sort.Slice(articles, func(i, j int) bool {
+	sort.SliceStable(articles, func(i, j int) bool {
 		return articles[i].date > articles[j].date
 	})
+	return articles, nil
+}
+
+func generateSectionIndex(dataDir string, section articleSection) error {
+	articles, err := sectionArticles(dataDir, section)
+	if err != nil {
+		return err
+	}
 
 	indexPath := filepath.Join(dataDir, "index.md")
 	src, err := os.ReadFile(indexPath)
@@ -325,6 +333,9 @@ func generateSectionIndex(dataDir string, section articleSection) error {
 	buf.Write(src[:start])
 	buf.WriteByte('\n')
 	for _, w := range articles {
+		if strings.HasSuffix(w.file, ".draft.md") {
+			continue
+		}
 		fmt.Fprintf(&buf, "- [%s](./%s)\n", w.title, articleOutputPath(w.file))
 	}
 	buf.Write(rest[end:])

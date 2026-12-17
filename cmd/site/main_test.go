@@ -13,7 +13,7 @@ import (
 
 func TestBuildPageUsesRender(t *testing.T) {
 	src := []byte("# test\n\nbefore $x^2$ after\n\n```go\nx := \"$notMath$\" // comment\n```\n\n| expression |\n|---|\n| $\\frac{a}{b}$ |\n")
-	page, err := buildPage(src, pageMeta{Title: "test", URL: "https://patel.codes/test.html"})
+	page, err := buildPage(src, pageMeta{Title: "test", Path: "/test.html"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +44,7 @@ func TestBuildPageReportsInvalidMath(t *testing.T) {
 
 func TestBuildPageGeneratedSections(t *testing.T) {
 	src := []byte("# test\n\nauthored\n\n:::gen\n\ngenerated\n\n:::\n")
-	page, err := buildPage(src, pageMeta{Title: "test", URL: "https://patel.codes/words/test.html"})
+	page, err := buildPage(src, pageMeta{Title: "test", Path: "/words/test.html"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -62,7 +62,7 @@ func TestBuildPageDisclosureSkipsGeneratedNotice(t *testing.T) {
 	src := []byte("# disclosure\n\n:::gen\n\ngenerated\n\n:::\n")
 	page, err := buildPage(src, pageMeta{
 		Title: "disclosure",
-		URL:   "https://patel.codes/words/patel-codes-llm-disclosure.html",
+		Path:  "/words/patel-codes-llm-disclosure.html",
 	})
 	if err != nil {
 		t.Fatal(err)

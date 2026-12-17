@@ -25,8 +25,25 @@ func siteStylesheet() []byte {
 }
 
 type pageMeta struct {
-	Title string
-	URL   string
+	Title    string
+	Path     string
+	Previous *articleEntry
+}
+
+// Path returns the article's root-relative path.
+func (a articleEntry) Path() string {
+	return "/" + articleOutputPath(a.file)
+}
+
+// TitleHTML renders the title's inline Markdown without a
+// wrapping paragraph.
+func (a articleEntry) TitleHTML() (template.HTML, error) {
+	html, err := render.Render(strings.TrimSpace(a.title))
+	if err != nil {
+		return "", err
+	}
+	title := strings.TrimPrefix(string(html), "<p>")
+	return template.HTML(strings.TrimSuffix(title, "</p>\n")), nil
 }
 
 func buildPage(src []byte, meta pageMeta) ([]byte, error) {
@@ -37,22 +54,25 @@ func buildPage(src []byte, meta pageMeta) ([]byte, error) {
 
 	bodyHTML := string(body)
 
-	// One-time exception: the disclosure post explains the shadowing style itself,
-	// so the auto-injected notice would be redundant.
-	skipNotice := strings.Contains(meta.URL, "/words/patel-codes-llm-disclosure.html")
+	// One-time exception: the disclosure post explains the shadowing
+	// style itself, so the auto-injected notice would be redundant.
+	skipNotice := meta.Path == "/words/patel-codes-llm-disclosure.html"
 	bodyHTML = processGenSections(bodyHTML, skipNotice)
 
-	if meta.URL != "https://patel.codes/" {
+	isPost := meta.Path != "/"
+	if isPost {
 		bodyHTML = strings.Replace(bodyHTML, "</p>", ` <span class="home">[<a href="/">home</a>]</span></p>`, 1)
 	}
 
 	var buf bytes.Buffer
 	err = templates.ExecuteTemplate(&buf, "page.html", struct {
-		Body template.HTML
-		OG   pageMeta
+		pageMeta
+		Body   template.HTML
+		IsPost bool
 	}{
-		Body: template.HTML(bodyHTML),
-		OG:   meta,
+		pageMeta: meta,
+		Body:     template.HTML(bodyHTML),
+		IsPost:   isPost,
 	})
 	if err != nil {
 		return nil, err
