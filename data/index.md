@@ -19,15 +19,15 @@ on Go cryptography and security.
 
 ## Words
 
-- [Ship your garbage](./words/ship_your_garbage.html)
-- [On formalizing *The Music of the Primes*](./words/formalizing_masullos_riemann_proof.html)
-- [`gocmt` is the formatter you hate](./words/gocmt_is_the_formatter_you_hate.html)
-- [Why I stood up a private Gerrit instance](./words/private_gerrit_for_agents.html)
-- [Read-before-write is harmful?](./words/read_before_write_harmful.html)
-- [My thoughts on sandboxing agents](./words/my_thoughts_on_sandboxing_agents.html)
-- [What painting and dotfiles have in common](./words/what_painting_and_dotfiles_have_in_common.html)
-- [LLM disclosure on patel.codes](./words/patel_codes_llm_disclosure.html)
-- [Catching LLM-induced laziness](./words/catching_llm_induced_laziness.html)
+- [Ship your garbage](./words/ship-your-garbage.html)
+- [On formalizing *The Music of the Primes*](./words/formalizing-masullos-riemann-proof.html)
+- [`gocmt` is the formatter you hate](./words/gocmt-is-the-formatter-you-hate.html)
+- [Why I stood up a private Gerrit instance](./words/private-gerrit-for-agents.html)
+- [Read-before-write is harmful?](./words/read-before-write-harmful.html)
+- [My thoughts on sandboxing agents](./words/my-thoughts-on-sandboxing-agents.html)
+- [What painting and dotfiles have in common](./words/what-painting-and-dotfiles-have-in-common.html)
+- [LLM disclosure on patel.codes](./words/patel-codes-llm-disclosure.html)
+- [Catching LLM-induced laziness](./words/catching-llm-induced-laziness.html)
 - [patel.codes is now `<noscript>`](./words/rewritingpatelcodes.html)
 - [The human experience is nonlinear](./words/humanexperienceisnonlinear.html)
 - [Yet another "final" configuration spec](./words/marytrees.html)
@@ -35,14 +35,14 @@ on Go cryptography and security.
 
 ## Proofs
 
-- [A logarithmic bound for `A400000`](./words/bounding_the_mean_height_of_a400000.html)
-- [Proving Kimberling's harmonic-floor conjecture](./words/proving_a108211_harmonic_floor.html)
-- [Proving last digit conjecture in `A137098`](./words/last_digit_a137098.html)
-- [Refuting two prime-counting conjectures](./words/prime_counting_counterexamples.html)
-- [Drive by proof on `A014701`](./words/driveby_proof_on_a014701.html)
-- [Proving `A092482`'s closed form ](./words/proving_a092482_closed_form.html)
-- [What I actually proved about `A051293`](./words/sharpening_my_a051293_results.html)
-- [An accidentally novel combinatorics proof](./words/an_accidentally_novel_combinatorics_proof_1.html)
+- [A logarithmic bound for `A400000`](./words/bounding-the-mean-height-of-a400000.html)
+- [Proving Kimberling's harmonic-floor conjecture](./words/proving-a108211-harmonic-floor.html)
+- [Proving last digit conjecture in `A137098`](./words/last-digit-a137098.html)
+- [Refuting two prime-counting conjectures](./words/prime-counting-counterexamples.html)
+- [Drive by proof on `A014701`](./words/driveby-proof-on-a014701.html)
+- [Proving `A092482`'s closed form ](./words/proving-a092482-closed-form.html)
+- [What I actually proved about `A051293`](./words/sharpening-my-a051293-results.html)
+- [An accidentally novel combinatorics proof](./words/an-accidentally-novel-combinatorics-proof-1.html)
 
 ## Galleries
 

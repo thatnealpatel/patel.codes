@@ -2,7 +2,7 @@
 
 2026-05-25
 
-**Update:**  [What I actually proved about `A051293`](/words/sharpening_my_a051293_results.html)
+**Update:**  [What I actually proved about `A051293`](/words/sharpening-my-a051293-results.html)
 sharpens and audits the results and claims made in this post.
 
 ## Disclaimer

@@ -170,7 +170,7 @@ project, we use [Gerrit](https://www.gerritcodereview.com).
 I found it a natural choice: I already know the
 UI, its easy to set up (using their container),
 and I can slot it directly into my Tailnet under
-[my delegated sandboxing strategy](/words/my_thoughts_on_sandboxing_agents.html).
+[my delegated sandboxing strategy](/words/my-thoughts-on-sandboxing-agents.html).
 
 The `campaign` tool described above functions
 slightly differently in projects where I define

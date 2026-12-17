@@ -32,7 +32,7 @@ func buildPage(src []byte, meta pageMeta) ([]byte, error) {
 
 	// One-time exception: the disclosure post explains the shadowing style itself,
 	// so the auto-injected notice would be redundant.
-	skipNotice := strings.Contains(meta.URL, "/words/patel_codes_llm_disclosure.html")
+	skipNotice := strings.Contains(meta.URL, "/words/patel-codes-llm-disclosure.html")
 	bodyHTML = processGenSections(bodyHTML, skipNotice)
 
 	if meta.URL != "https://patel.codes/" {
@@ -104,7 +104,7 @@ func processGenSections(body string, skipNotice bool) string {
 		if at < len(result) && result[at] == '\n' {
 			at++
 		}
-		const notice = "<p class=\"gen-notice\">This page contains <a href=\"/words/patel_codes_llm_disclosure.html\">generated content</a> delineated using <span class=\"gen-inline\">this shadowing style</span>.</p>\n"
+		const notice = "<p class=\"gen-notice\">This page contains <a href=\"/words/patel-codes-llm-disclosure.html\">generated content</a> delineated using <span class=\"gen-inline\">this shadowing style</span>.</p>\n"
 		result = result[:at] + notice + result[at:]
 	}
 

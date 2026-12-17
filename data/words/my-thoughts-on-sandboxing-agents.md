@@ -25,8 +25,8 @@ is ergonomic for you.
 It may seem that how you hold the tool and
 what you use it for matter in the context of
 security, but I assert all use cases are the
-same. [From authoring and elucidating proofs](/words/proving_a092482_closed_form.html)
-to [using an agent to customize my dotfiles](/words/what_painting_and_dotfiles_have_in_common.html),
+same. [From authoring and elucidating proofs](/words/proving-a092482-closed-form.html)
+to [using an agent to customize my dotfiles](/words/what-painting-and-dotfiles-have-in-common.html),
 there is no room for ambiguity in how I define
 and operate inside of my agentic trust model.
 

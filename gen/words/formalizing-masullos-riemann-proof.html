@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<title>On formalizing *The Music of the Primes*</title>
+<meta property="og:title" content="On formalizing *The Music of the Primes*">
+<meta property="og:url" content="https://patel.codes/words/formalizing-masullos-riemann-proof.html">
+<meta property="og:type" content="article">
+<style>
+:root {
+  color-scheme: light;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #2d2d2d;
+  background: #fff;
+  line-height: 1.5;
+}
+.markdown {
+  color: #2d2d2d;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin: 1.25em 0 0.5em;
+}
+.markdown ol,
+.markdown ul {
+  padding-left: 2rem;
+}
+.markdown blockquote {
+  border-left: 0.25rem solid #8a8a8a;
+  color: #3b3b3b;
+  margin-left: 0;
+  padding-left: 1rem;
+}
+.markdown a {
+  color: #0e7187;
+}
+.markdown code {
+  background: transparent;
+  color: #008000;
+  font-family: inherit;
+  padding: 0.08em 0.25em;
+}
+.markdown pre {
+  background: #ffffe1;
+  color: #000;
+  overflow-x: auto;
+  padding: 0.75rem;
+  white-space: pre;
+}
+.markdown pre code,
+.markdown pre code * {
+  background: transparent;
+  color: #000;
+  padding: 0;
+}
+.markdown table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid #8a8a8a;
+  padding: 0.35rem 0.6rem;
+}
+.markdown math[display="block"] {
+  display: block;
+  margin: 0.5em 0;
+  /* Leave room inside the scrollport for glyphs above and below the math box. */
+  padding-block: 0.5em;
+  overflow: auto hidden;
+}
+.markdown mtable.aligned {
+  border-spacing: 0;
+}
+.markdown mtable.aligned > mtr > mtd {
+  padding: 0.28em 0;
+  text-align: right;
+  justify-items: end;
+}
+.markdown mtable.aligned > mtr > mtd:nth-child(2n) {
+  text-align: left;
+  justify-items: start;
+}
+.markdown mtable.aligned > mtr > mtd:nth-child(2n+3) {
+  padding-inline-start: 1em;
+}
+
+  body { max-width: 850px; margin: 3rem auto; padding: 0 1.5rem; }
+  .gen { background: rgba(0, 173, 216, 0.05); padding: 0.5rem 1rem; margin: 1rem -1rem; }
+  .markdown .gen-notice { color: #a8a49c; }
+  .markdown .gen-notice a { color: #7b9da5; }
+  .gen-inline { background: rgba(0, 173, 216, 0.05); padding: 0.1em 0.3em; }
+</style>
+</head>
+<body>
+<main class="markdown">
+<h1>On formalizing <em>The Music of the Primes</em></h1>
+<p>2026-11-28 <span class="home">[<a href="/">home</a>]</span></p>
+<p><em>The views and opinions expressed in this post are
+strictly my own: They do not reflect any official
+policy, position, or endorsement of my employer.</em></p>
+<h2>Motivations</h2>
+<p>I have long been fascinated by prime numbers (see
+my homepage's list of things I particularly enjoy).
+It started around 15 years ago when I first saw the
+claim that the natural numbers sum to <math><mrow><mo>-</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow></math>.</p>
+<p>This clickbait fact led me to YouTube which eventually
+introduced me to the <a href="https://en.wikipedia.org/wiki/Riemann_zeta_function">Riemann Zeta Function</a>:</p>
+<math display="block"><mrow><mi>ζ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="0.25em"/><mo>=</mo><mspace width="0.25em"/><mn>1</mn><mspace width="0.25em"/><mo>+</mo><mspace width="0.25em"/><mspace width="0.25em"/><mfrac><mn>1</mn><msup><mn>2</mn><mi>s</mi></msup></mfrac><mspace width="0.25em"/><mo>+</mo><mspace width="0.25em"/><mfrac><mn>1</mn><msup><mn>3</mn><mi>s</mi></msup></mfrac><mspace width="0.25em"/><mo>+</mo><mspace width="0.25em"/><mfrac><mn>1</mn><msup><mn>4</mn><mi>s</mi></msup></mfrac><mspace width="0.25em"/><mo>+</mo><mspace width="0.25em"/><mfrac><mn>1</mn><msup><mn>5</mn><mi>s</mi></msup></mfrac><mspace width="0.25em"/><mo>+</mo><mspace width="0.25em"/><mo>⋯</mo><mspace width="0.25em"/><mo>  </mo><mspace width="0.25em"/><mo stretchy="false">(</mo><mi>ℜ</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mspace width="0.25em"/><mo>&gt;</mo><mspace width="0.25em"/><mn>1</mn><mo stretchy="false">)</mo></mrow></math>
+<p>Now, I called it &quot;clickbait&quot; because the ordinary
+sum diverges. It is the analytic continuation of
+the zeta function that gives:</p>
+<math display="block"><mrow><mi>ζ</mi><mo stretchy="false">(</mo><mo>-</mo><mn>1</mn><mo stretchy="false">)</mo><mspace width="0.25em"/><mo>=</mo><mspace width="0.25em"/><mo>-</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow></math>
+<p>Regardless, I found this deeply interesting and
+always found myself re-visiting this topic. When
+the news of <a href="https://alpo.ge/remark.pdf">Levent Alpöge's proof</a>
+circulated on Friday, November 20, 2026, I was
+both elated and sad that, this too, was collateral
+damage in the saga of frontier labs strip mining
+mathematics.</p>
+<p>However, hours later, news of Alessandro Masullo’s
+940-page manuscript
+<a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh"><em>The Music of the Primes</em></a>
+reached me. <strong>I could not believe it.</strong></p>
+<h2>Background</h2>
+<p>I am not a mathematician. I am simply a human
+who likes programming and prime numbers way too
+much. For a coherent introduction into this topic,
+I find that 3Blue1Brown's <a href="https://www.youtube.com/watch?v=sD0NjbwqlYw"><em>But what is the Riemann hypothesis? Visualizing the zeta function</em></a> is a lovely starting
+point.</p>
+<p>For months, I have been experimenting with LLMs
+and their abstractions in curating and reviewing
+a <a href="https://github.com/thatnealpatel/proofs">personal proofs repository</a>.
+I push results as they develop. When I have the
+time, I write them up and post them under the
+<a href="/"><strong>Proofs</strong> heading on my homepage</a>.</p>
+<p>My interest in maths has led me down a path
+of experimenting and writing many different types
+of programs: For example, I grew frustrated with
+how Claude Code operates for research work, so
+I started prototyping my own harness. I used this
+prototype interactively to review a
+<a href="https://research.swtch.com/fp-proof">proof</a>
+and its
+<a href="https://go-review.googlesource.com/c/go/+/743860/2..5?tab=comments">implementation</a>
+for faster unrounded floating-point scaling in Go 1.27.</p>
+<p>After seeing the utility, I went all-in. I
+maintain a bespoke research-first harness
+that I have daily driven since August 2026.</p>
+<p>Additionally, I recently published an experimental
+abstraction that I believe is what is next beyond
+the agentic coding harness: <a href="https://pkg.go.dev/patel.codes/godel"><code>patel.codes/godel</code></a>,
+which is named after one of my favorite mathematicians.</p>
+<p>When I saw Masullo's announcement, I wanted to
+back the &quot;little guy&quot; so to speak.
+I wanted the human-authored proof to work, and
+checking it was something I could do <em>now</em>.</p>
+<p>It was significantly more comprehensible, and at
+the time, there was significant doubt of the timeline
+to refactor the ~17 million lines of Lean code that
+Alpöge published.<sup class="fn"><a id="fnref-1" href="#fn-1">1</a></sup></p>
+<h2>Divergence</h2>
+<p>The words of Terence Tao at <a href="https://teorth.github.io/tao-web/slides/age-of-ai-icm-2026.pdf">ICM 2026</a>
+really stuck with me. I did not want to just keep
+poking a machine and generating proofs without a
+commitment to making the material and impact more
+understandable. After months of experimenting with
+tooling aligned with this philosophy, creating and
+understanding proofs I generate, and submitting a
+subset of them to OEIS to close open conjectures<sup class="fn"><a id="fnref-2" href="#fn-2">2</a></sup>,
+I have hundreds of other proofs that simply sit in
+my backlog because I haven't the time to properly
+get to them.</p>
+<p>With this in hand, I felt that Masullo's manuscript
+was the next challenge. Using <code>patel.codes/godel</code>,
+I created <a href="https://github.com/thatnealpatel/grh"><code>thatnealpatel/grh</code></a>.
+I used my intuition that I had been building for
+months to seed a workflow that could attack the
+formalization task at scale.</p>
+<p>For those unfamiliar, there is a difference in using
+agents to <strong>develop new maths</strong> versus <strong>formalize
+existing maths.</strong> The former is significantly harder
+and (at least as of writing) has shown to still require
+some human expert attention. The latter, while
+usually routine, becomes harder when the formalization
+target is a 940-page PDF that has no TeX source.</p>
+<p>Finally, the challenge and complexity of this task
+excited me. Not only does <code>patel.codes/godel</code> export
+a dead-simple interface for writing workflows in a
+graph format, it also actuates a self-improvement
+loop wherein the program is permitted to change its
+own source code in response to evidence it needs to
+evolve.<sup class="fn"><a id="fnref-3" href="#fn-3">3</a></sup></p>
+<p>I had spent much of the first day building an
+understanding for which parts of the manuscript to hand
+to my agents overnight. I had plans to focus on the
+parallel development of the earlier chapters when I
+woke up, but I surmised that they were not risky to
+the development of the proof argument itself.</p>
+<p>Instead, the later chapters seemed to be more worth
+spending time and tokens on, especially as I slept.</p>
+<h2>Convergence</h2>
+<p>The next morning, one of the notes that caught my eye
+was about the introduction. I had tasked my agents to
+look at the later chapters, but
+<a href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf#page=29">page 29</a>
+was where Masullo explained how to get from the trace
+formula to a statement about the zeros. One of the bounds
+he needed was supposed to follow from “simple estimates.”</p>
+<p>But
+<a href="https://github.com/thatnealpatel/grh/blob/c51b22e1e458c080fc4209feee37b3b4361af45b/.godel/obligations/trace-to-zeros.md#L14-L20">the calculation in my overnight log</a>
+went the other way. Even over the rationals, an integral
+that needed to stay bounded grew without bound as the
+approximations improved. I figured it was time to find
+some mathematicians.</p>
+<p>I have been a member of the <code>leanprover</code> Zulip
+for some short time now. I stumbled across a
+thread titled
+<a href="https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Formalising.20Masullo.27s.20proof.20of.20GRH/with/642314625">&quot;Formalising Masullo's proof of GRH&quot;</a>
+some 18 hours after starting my formalization.
+Eagerly, I read the thread and discovered that
+two other folks (who are mathematicians) had
+championed similar efforts:</p>
+<ol>
+<li>
+<p><a href="https://prove2.me/missions/Masullo%3A_The_Music_of_the_Primes_%E2%80%94_Riemann_Hypothesis_specialization">Masullo: The Music of the Primes — Riemann Hypothesis specialization (Prove2Me)</a></p>
+</li>
+<li>
+<p><a href="https://github.com/mccorvie/riemann-masullo">https://github.com/mccorvie/riemann-masullo</a></p>
+</li>
+</ol>
+<p>The Prove2Me effort fizzled out due to contamination
+of the arguments from Alpöge's proof being used to
+&quot;repair&quot; Masullo's manuscript. It was retired shortly
+after I discovered it, with the following disclaimer:</p>
+<blockquote>
+<p><strong>DANGER – DO NOT TRUST THIS PROJECT!</strong></p>
+</blockquote>
+<p>Up until this point, the <code>mccorvie/riemann-masullo</code>
+project only<sup class="fn"><a id="fnref-4" href="#fn-4">4</a></sup> had around 20 contributors. As the day
+went on, I became more sure of a block. As a complete
+non-expert, I flocked to the Zulip thread and sent
+my first message:</p>
+<blockquote>
+<p><strong>neal:</strong></p>
+<p>Hi, nearly 24 hours ago I started one of my self-improving programs with the goal of closing this proof and creating a final artifact that is useful for human expert attention: It's presently available at <a href="https://github.com/thatnealpatel/grh">https://github.com/thatnealpatel/grh</a></p>
+<p>My read is that <a href="https://github.com/mccorvie/riemann-masullo">https://github.com/mccorvie/riemann-masullo</a> is canonical for contributing. I don't want to add noise. I assume an independent project trying to close the same goal is welcome if I curate the boundary between my own project and what might be useful for <code>mccorvie/riemann-masullo</code>?</p>
+</blockquote>
+<p>A short while later, <a href="https://mccorvie.org">Ryan McCorvie</a><sup class="fn"><a id="fnref-5" href="#fn-5">5</a></sup>
+reached out to me personally. McCorvie had been reading my repo.
+Some of my results were less general than the statements in the
+manuscript, he said, but the work he found most useful was in
+Chapters 10–13, which his project had not formalized yet.</p>
+<p>He proposed copying proofs over with attribution once the
+prerequisite definitions were in place. He also asked me
+whether I thought that I had resolved any of the problems
+in the manuscript. I told him no. What I could offer was
+more specific: Four places where he could compare a claim
+in the paper with a result in my repository.</p>
+<p>Separately,
+<a href="https://github.com/mccorvie/riemann-masullo/pull/6071#issuecomment-7118026522">in an Appendix B pull request</a>,
+McCorvie recorded that a definition and three lemmas from my
+project were copied unchanged. They helped prove that,
+outside of a small exceptional set, a particular <math><mi>L</mi></math>-function
+could not get too close to zero. I had started the weekend
+hoping to help check a 940-page manuscript and ended up with
+four little pieces of Lean that someone else actually needed.
+How fun!</p>
+<p>Elsewhere, the <a href="https://github.com/mccorvie/riemann-masullo/pull/6133">Chapter 1 proof</a>
+names the
+<a href="https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/Ch01_Introduction/Sec4.lean#L15203-L15206">two ideas it uses from my project</a>:
+One estimate controlled the function near its zeros, and
+another let the authors choose a height where those zeros
+would not spoil the bound.</p>
+<p>Beyond these, there were a few other relevant
+ideas<sup class="fn"><a id="fnref-6" href="#fn-6">6</a></sup> <sup class="fn"><a id="fnref-7" href="#fn-7">7</a></sup> that I only found out made it
+in after pointing my agents at the project. All
+in all, it was wonderful to see intentional
+curation being rewarded.</p>
+<h2>Closing thoughts</h2>
+<p>It was beyond thrilling to work against a clock,
+even if largely imagined. The warm welcome from
+folks in the <code>leanprover</code> Zulip was the cherry on
+top.</p>
+<p>At the time of writing, McCorvie’s project is the
+de facto formalization<sup class="fn"><a id="fnref-8" href="#fn-8">8</a></sup> and has traced Masullo's
+main claim to
+<a href="https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/README.md#L296-L304">one unresolved cancellation step</a>.</p>
+<p>With his project following the manuscript theorem
+by theorem, I wanted to use mine for a different
+question: Where the printed argument didn’t work,
+what could we prove instead?</p>
+<p>So, I went back to page 11.</p>
+<p><br />
+<br></p>
+<hr class="footnotes" />
+<ol>
+<li id="fn-1">
+<p>That significant doubt cleared up on November 25, 2026: <a href="https://github.com/lsernau/grh-lean">https://github.com/lsernau/grh-lean</a>
+<a class="fnref" href="#fnref-1">↩</a></p>
+</li>
+<li id="fn-2">
+<p>For example,
+<a href="/words/bounding-the-mean-height-of-a400000.html"><em>A logarithmic bound for A400000</em></a>,
+<a href="/words/proving-a108211-harmonic-floor.html"><em>Proving Kimberling's harmonic-floor conjecture</em></a>, and
+<a href="/words/prime-counting-counterexamples.html"><em>Refuting two prime-counting conjectures</em></a>.
+<a class="fnref" href="#fnref-2">↩</a></p>
+</li>
+<li id="fn-3">
+<p>As it turned out, this entire exercise taught me <em>a lot</em> about
+how difficult it is to define good self-improvement nodes in the graph.
+I plan to write this up as a standalone post at a later time.
+<a class="fnref" href="#fnref-3">↩</a></p>
+</li>
+<li id="fn-4">
+<p>A day later (on Sunday, November 22), the project hit
+<a href="https://news.ycombinator.com/item?id=50605045">the front page of HN</a>
+which spiked its contributor base substantially.
+<a class="fnref" href="#fnref-4">↩</a></p>
+</li>
+<li id="fn-5">
+<p>I asked if he would be comfortable with being referenced here.
+<a class="fnref" href="#fnref-5">↩</a></p>
+</li>
+<li id="fn-6">
+<p>For example,
+<a href="https://github.com/mccorvie/riemann-masullo/pull/6389">mccorvie/riemann-masullo#6389</a>
+<a class="fnref" href="#fnref-6">↩</a></p>
+</li>
+<li id="fn-7">
+<p>For example,
+<a href="https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/Ch01_Introduction/Sec4.lean#L15203-L15206">disk factorization and averaging argument</a>,
+<a href="https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/ERRATA.md#L157">non-trivial character-case for global converse theorem</a>, and
+<a href="https://github.com/mccorvie/riemann-masullo/blob/ef8ada3cd3b5ce8002f5f2d8bcbc20cec85752d7/RiemannMasullo/ForMathlib/NumberTheory/LSeries/DirichletZeros.lean#L12-L64">zero-free disk estimate for the quartic Dirichlet zero proof</a>
+<a class="fnref" href="#fnref-7">↩</a></p>
+</li>
+<li id="fn-8">
+<p>Masullo (author) and Conrad (reviewer) have since reached
+out to McCorvie to discuss how to use the formalization.
+<a class="fnref" href="#fnref-8">↩</a></p>
+</li>
+</ol>
+
+</main>
+</body>
+</html>

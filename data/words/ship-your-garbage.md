@@ -59,7 +59,7 @@ I started to get an inkling that Lean 4 would
 be a good tool to have in my belt: It was very
 different from Go, and I understood none of it.
 The best way I learn is by doing, so I started
-looking at [proof generation and review](/words/an_accidentally_novel_combinatorics_proof_1.html).
+looking at [proof generation and review](/words/an-accidentally-novel-combinatorics-proof-1.html).
 This led to building out more tooling for research
 oriented tasks as well as
 [reviewing implementations derived from proofs](http://go.dev/cl/743860).
@@ -221,7 +221,7 @@ there directly:
 At this point, a trusted machine storing
 trusted data (`proxy`) and a trusted machine
 storing untrusted data (`library`) emerged.
-[As I discussed previously](/words/my_thoughts_on_sandboxing_agents.html),
+[As I discussed previously](/words/my-thoughts-on-sandboxing-agents.html),
 this distinction allows you to easily reason
 about the security properties of a network of
 hosts running agents.
@@ -268,7 +268,7 @@ what I wanted:
             └───── me ────┘
 ```
 
-I [stood up a private Gerrit](/words/private_gerrit_for_agents.html)
+I [stood up a private Gerrit](/words/private-gerrit-for-agents.html)
 (on `library`) to lift the same workflow you would
 use in any other software project. For my own
 repos, the distinction between what I can do and
@@ -408,7 +408,7 @@ harness with non-interactive mode) works.
 
 ## Letting it go overnight
 
-When I [started working on Masullo's manuscript](/words/formalizing_masullos_riemann_proof.html),
+When I [started working on Masullo's manuscript](/words/formalizing-masullos-riemann-proof.html),
 I had a particularly enjoyable programming
 problem: I had a 940-page PDF, a Lean compiler,
 and a few hours before I wanted to go to bed.
@@ -495,7 +495,7 @@ against, organized and evolved its own source
 code.
 
 Beyond being used for
-[Masullo's manuscript](/words/formalizing_masullos_riemann_proof.html),
+[Masullo's manuscript](/words/formalizing-masullos-riemann-proof.html),
 this is useful for the various results in my
 [proofs repo](https://github.com/thatnealpatel/proofs)
 and thinking about

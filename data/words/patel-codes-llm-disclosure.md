@@ -14,7 +14,7 @@ While LLMs are horrendus at prose, they are
 undeniably useful for programming and maths.
 I never thought I would publish LLM-generated
 text on my website until
-[An accidentally novel combinatorics proof](/words/an_accidentally_novel_combinatorics_proof_1.html).
+[An accidentally novel combinatorics proof](/words/an-accidentally-novel-combinatorics-proof-1.html).
 
 I had to find a way to disclose the use of
 LLM-generated text: I hate reading it, and I
@@ -33,7 +33,7 @@ with time spent communicating `<cool thing>`.
 
 The aforementioned post is a good baseline against
 which to compare its sharpened counterpart:
-[What I actually proved about `A051293`](/words/sharpening_my_a051293_results.html).
+[What I actually proved about `A051293`](/words/sharpening-my-a051293-results.html).
 
 ## `:::gen`
 

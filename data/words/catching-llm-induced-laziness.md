@@ -5,7 +5,7 @@
 ## Intro
 
 As I alluded to in
-[An accidentally novel combinatorics proof](/words/an_accidentally_novel_combinatorics_proof_1.html),
+[An accidentally novel combinatorics proof](/words/an-accidentally-novel-combinatorics-proof-1.html),
 I have found myself increasingly less capable
 of defending the "it is all slop" stance when
 it comes to generative AI technologies.

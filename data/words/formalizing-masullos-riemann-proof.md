@@ -248,9 +248,9 @@ So, I went back to page 11.
 [^1]: That significant doubt cleared up on November 25, 2026: https://github.com/lsernau/grh-lean
 
 [^2]: For example,
-[*A logarithmic bound for A400000*](/words/bounding_the_mean_height_of_a400000.html),
-[*Proving Kimberling's harmonic-floor conjecture*](/words/proving_a108211_harmonic_floor.html), and
-[*Refuting two prime-counting conjectures*](/words/prime_counting_counterexamples.html).
+[*A logarithmic bound for A400000*](/words/bounding-the-mean-height-of-a400000.html),
+[*Proving Kimberling's harmonic-floor conjecture*](/words/proving-a108211-harmonic-floor.html), and
+[*Refuting two prime-counting conjectures*](/words/prime-counting-counterexamples.html).
 
 [^3]: As it turned out, this entire exercise taught me *a lot* about
 how difficult it is to define good self-improvement nodes in the graph.

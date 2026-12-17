@@ -5,7 +5,7 @@
 ## Motivations
 
 In May 2026, I published
-[An accidentally novel combinatorics proof](/words/an_accidentally_novel_combinatorics_proof_1.html).
+[An accidentally novel combinatorics proof](/words/an-accidentally-novel-combinatorics-proof-1.html).
 The post described a machine-checked proof of the same
 [`A051293`](https://oeis.org/A051293) asymptotic that
 AlphaProof had formalized.

@@ -45,7 +45,7 @@ I continue to hack on top of a bespoke harness
 that is largely a research project that I just
 happen to use as my daily driver harness. This
 program operates inside of the trust model and
-intranet described in [delegated sandboxing strategy](/words/my_thoughts_on_sandboxing_agents.html).
+intranet described in [delegated sandboxing strategy](/words/my-thoughts-on-sandboxing-agents.html).
 
 Additionally, I force the usage of `jj` through
 a tool I expose called `campaign`. All agents
@@ -53,7 +53,7 @@ operate in deterministically allocated `jj`
 workspaces. If I want to make changes, I just
 operate in a workspace that sits on top of the
 main branch in my project. I wrote about the
-evolution of this tool [in another post](/words/private_gerrit_for_agents.html).
+evolution of this tool [in another post](/words/private-gerrit-for-agents.html).
 
 I was recently doing some routine analysis of
 many sessions across many projects to see what
@@ -132,7 +132,7 @@ complexity that leaves output fidelity unchanged or even
 slightly better. The code for `jj`-backed `campaign` is
 slightly smaller than than the code for RBW checks, but
 it also buys *a lot* more than RBW. For more on why `jj`
-is great choice for agents, see my [post about it](/words/private_gerrit_for_agents.html).
+is great choice for agents, see my [post about it](/words/private-gerrit-for-agents.html).
 
 ## Closing thoughts
 

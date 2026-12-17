@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+<title>Ship your garbage</title>
+<meta property="og:title" content="Ship your garbage">
+<meta property="og:url" content="https://patel.codes/words/ship-your-garbage.html">
+<meta property="og:type" content="article">
+<style>
+:root {
+  color-scheme: light;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #2d2d2d;
+  background: #fff;
+  line-height: 1.5;
+}
+.markdown {
+  color: #2d2d2d;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  margin: 1.25em 0 0.5em;
+}
+.markdown ol,
+.markdown ul {
+  padding-left: 2rem;
+}
+.markdown blockquote {
+  border-left: 0.25rem solid #8a8a8a;
+  color: #3b3b3b;
+  margin-left: 0;
+  padding-left: 1rem;
+}
+.markdown a {
+  color: #0e7187;
+}
+.markdown code {
+  background: transparent;
+  color: #008000;
+  font-family: inherit;
+  padding: 0.08em 0.25em;
+}
+.markdown pre {
+  background: #ffffe1;
+  color: #000;
+  overflow-x: auto;
+  padding: 0.75rem;
+  white-space: pre;
+}
+.markdown pre code,
+.markdown pre code * {
+  background: transparent;
+  color: #000;
+  padding: 0;
+}
+.markdown table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid #8a8a8a;
+  padding: 0.35rem 0.6rem;
+}
+.markdown math[display="block"] {
+  display: block;
+  margin: 0.5em 0;
+  /* Leave room inside the scrollport for glyphs above and below the math box. */
+  padding-block: 0.5em;
+  overflow: auto hidden;
+}
+.markdown mtable.aligned {
+  border-spacing: 0;
+}
+.markdown mtable.aligned > mtr > mtd {
+  padding: 0.28em 0;
+  text-align: right;
+  justify-items: end;
+}
+.markdown mtable.aligned > mtr > mtd:nth-child(2n) {
+  text-align: left;
+  justify-items: start;
+}
+.markdown mtable.aligned > mtr > mtd:nth-child(2n+3) {
+  padding-inline-start: 1em;
+}
+
+  body { max-width: 850px; margin: 3rem auto; padding: 0 1.5rem; }
+  .gen { background: rgba(0, 173, 216, 0.05); padding: 0.5rem 1rem; margin: 1rem -1rem; }
+  .markdown .gen-notice { color: #a8a49c; }
+  .markdown .gen-notice a { color: #7b9da5; }
+  .gen-inline { background: rgba(0, 173, 216, 0.05); padding: 0.1em 0.3em; }
+</style>
+</head>
+<body>
+<main class="markdown">
+<h1>Ship your garbage</h1>
+<p>2026-12-14 <span class="home">[<a href="/">home</a>]</span></p>
+<h2>Motivations</h2>
+<p>Large Language Models (LLMs) are here to stay.
+There is no doubt in my mind anymore. I was a
+strong opponent up until March of this year.</p>
+<p>I think that LLMs are a profoundly nascent
+technology and that it is a mistake to hold
+them as if they are stable or mature. We are
+living in a time of maximum plasticity with
+regard to these technologies.</p>
+<p>In this post, I elucidate my journey in starting
+with <code>claude</code>, building my own harness, and
+standing up my own tools and abstractions for agents
+out of curiosity. <code>yah</code> is the name of the bespoke
+harness I wrote and use daily. I have
+<a href="https://github.com/thatnealpatel/llm">shipped my garbage</a>
+containing <code>yah</code> and the supporting programs that
+run my <strong>agentic intranet</strong>.</p>
+<p>The sentiment and title of this post is heavily
+inspired by  Steve Ruiz's
+<a href="https://tldraw.dev/blog/stay-away-from-my-trash">Stay away from my trash!</a></p>
+<p>My garbage is mine, and it works for me. It can
+work for you too but only if you want it to. If
+you lift even a single idea, my garbage did its
+job.</p>
+<h2>Bootstrapping my garbage</h2>
+<p>My journey starts in February of this year.</p>
+<p>Like many others, I started with <code>claude</code>. At
+first, I found it to be wildly and satisfyingly
+good at doing low-impact work. As time went on,
+I began to experiment with using it defensively
+for vulnerability scanning and triage for the
+Go project.</p>
+<p>Concurrently, I had been exposed to formal methods
+in the context Go and started to think more about
+how I could make the jump from vulnerability triage
+to program correctness.</p>
+<p>At the time, I had heard of some Erdős problems
+that were being tackled using LLMs and expert
+attention. I wanted to explore and see if I could
+tackle them with my lack of expert attention. I
+love maths but hate writing proofs. What a time
+to be alive!</p>
+<p>I started to get an inkling that Lean 4 would
+be a good tool to have in my belt: It was very
+different from Go, and I understood none of it.
+The best way I learn is by doing, so I started
+looking at <a href="/words/an-accidentally-novel-combinatorics-proof-1.html">proof generation and review</a>.
+This led to building out more tooling for research
+oriented tasks as well as
+<a href="http://go.dev/cl/743860">reviewing implementations derived from proofs</a>.</p>
+<p>Before I knew it, I was daisy chaining Claude
+Code sessions together using Unix pipes as a
+backing layer for agent inboxes. It seemed
+whacky but useful. However, too much noise to
+continue building out.</p>
+<p>The limitations of the tools I had started to
+bother me. And, I finally broke: I wanted my
+tools (like my text editor) to fit my hand.</p>
+<h2>My first harness design</h2>
+<p>By May 2026, I saw the potential for a custom
+harness to greatly scale the work you could do
+with agents. The verification problem remained
+top of mind: <em>How can you trust that the output
+is acceptable and aligned with your goals?</em></p>
+<p>I grew tired of trying to fit programs into
+Claude's agent loop. They felt unsatisfying
+and the constant A/B testing under the hood
+left much to be desired.</p>
+<p>As permission prompts grew exhausting and the
+work I wanted to do required more thinking and
+less supervision, I considered the <code>auto</code> mode
+that started to land in harnesses like Claude
+Code.</p>
+<p>Working in security, the idea of letting code
+execute arbitrarily on my machine irked me.
+More, the theatre of approving prompts while
+exhausted from reading did not satisfy me
+either. So, I decided to do the most misguided
+thing you can and invented a new trust model for
+which agents can operate inside a harness.</p>
+<p>By June 2026, I had my first functioning agentic
+coding harness. Its security model was that
+all agentic execution should happen off of the
+trusted machine:</p>
+<pre><code>     my machine                 exe.dev
+
+         me
+          │
+     yah -leader ── create ──▶  new VM
+          │                       │
+          ├──── yah binary ──────▶│
+          ├──── git bundle ──────▶│ clone
+          │                       │
+          ├──── SSH / PTY ───────▶│ yah
+          │                       │ edit
+          │                       │ commit
+    fetch ◀──── git bundle ───────┤
+          │                       │
+          └──────── destroy ──────┘
+</code></pre>
+<p>And, you simply merge the output artifacts
+back to your trusted host. With hindsight,
+this is an obviously bad design that still
+had a little sprinkle of theatre in it.</p>
+<h2>Ripping out the (wrong) complexity</h2>
+<p>As July rolled around, I still thought that
+this abstraction was the future of secure and
+useful agents (spoiler: it was not).</p>
+<p>I thought about how bringing the untrusted
+data back to the trusted host is problematic.
+I decided to ship a mangled abstraction of a
+signed ledger that represented the work that
+an agent did. Any interference in these artifacts
+would fail to materialize on the trusted host:</p>
+<pre><code>    before                    after
+
+    Write(p)                  Write(p)
+       │                      ╱      ╲
+       ▼                     ▼        ▼
+      disk                  disk    hash(p)
+       │                               │
+    walk, hash                         │
+       │                               │
+       ▼                               ▼
+      sign                            sign
+</code></pre>
+<p>This is still awful. I even tried to defend
+against adversarial <code>strace</code> in the most
+laughable way possible. A few misguided moves
+later, I decided to stand up a <strong>trusted server</strong>
+that never ran agents:</p>
+<pre><code>    sandbox A                  sandbox B
+
+    me: build it               me: why did
+        │                          it fail?
+        ▼                          ▼
+       yah                        yah
+        │                          │
+        │ logs, session            │ query
+        │ archive                  │
+        ▼                          ▼
+    ┌────────────────────────────────────┐
+    │         shared HTTP server         │
+    └────────────────────────────────────┘
+</code></pre>
+<p>The initial motivation was simple: I was so
+bad at writing programs that I needed to make
+sure that an agent on B could investigate
+why an agent on A failed.</p>
+<p>Finally, something not entirely awful!</p>
+<h2>The turning point</h2>
+<p>On August 1, I deleted the signed ledger and
+all the other ceremony around letting agents
+do work elsewhere and merging it back to the
+trusted host.</p>
+<p>The clarifying insight was <strong>why even involve
+your trusted host at all?</strong></p>
+<p>Two weeks later I deleted the machinery for
+provisioning workers. I was logging into the
+sandboxes directly and just running <code>yah</code>
+there directly:</p>
+<pre><code>               my terminal
+                    │
+           ┌────────┴────────┐
+           ▼                 ▼
+       sandbox A         sandbox B
+      ┌─────────┐       ┌─────────┐
+      │ yah (a) │       │ yah (c) │
+      │ yah (b) │       │ yah (d) │
+      └────┬────┘       └────┬────┘
+           │                 │
+           └────────┬────────┘
+                    ▼
+             trusted proxy ───▶ model providers
+                    │
+                    └───────▶ GitHub
+</code></pre>
+<p>At this point, a trusted machine storing
+trusted data (<code>proxy</code>) and a trusted machine
+storing untrusted data (<code>library</code>) emerged.
+<a href="/words/my-thoughts-on-sandboxing-agents.html">As I discussed previously</a>,
+this distinction allows you to easily reason
+about the security properties of a network of
+hosts running agents.</p>
+<h2>Great, but I still want to read code!</h2>
+<p>For a while, my solution to two agents
+wanting to edit the same working tree was
+to tell them to take turns. Again, laughable
+in hindsight, truly.</p>
+<p>Suppose one of them is halfway through
+changing the signature of a Go function. I
+would like the other to be able to run
+<code>go test ./...</code> without waiting for the first
+to finish editing all the call sites.</p>
+<p>Around this time, a colleague of mine had
+been pushing us to look at <code>jj</code> and singing
+its praises. I decided to take a look into
+it and see if anything meshed with my mental
+model of agentic workflows. As it turns out
+the concept of <code>jj workspace</code> is precisely
+what I wanted:</p>
+<pre><code>             same revision
+             ╱           ╲
+            ▼             ▼
+       workspace A   workspace B
+            │             │
+          edit          edit
+          test          test
+            │             │
+            ▼             ▼
+        change A      change B
+            │             │
+       ┌────┴─────────────┴────┐
+       │        Gerrit         │
+       └────┬─────────────┬────┘
+            │             │
+        submit A     comment on B
+            ▲             ▲
+            └───── me ────┘
+</code></pre>
+<p>I <a href="/words/private-gerrit-for-agents.html">stood up a private Gerrit</a>
+(on <code>library</code>) to lift the same workflow you would
+use in any other software project. For my own
+repos, the distinction between what I can do and
+what my agents can do is bound to the URL:</p>
+<pre><code>agent ──▶ :9001/gerrit/ ──▶ Agent ──┐
+                                    ├─▶ Gerrit
+   me ──▶ :9999/gerrit/ ──▶ Human ──┘
+</code></pre>
+<p>The two listeners supply different identities
+to the same Gerrit instance. The Tailnet ACLs
+preclude the sandboxes from connecting to my
+listener.</p>
+<h2>Return of the agent swarm</h2>
+<p>By October, I had started to conjecture that
+<strong>humans were harmful to the agent loop.</strong></p>
+<p>Suppose I have eight different ideas for how
+to attack a problem. I would like to try all
+eight. For each one that fails, I would like
+to know <em>where</em> it fails. It is quite possible
+that the seventh agent proves a lemma that the
+third one was unable to prove:</p>
+<pre><code>                   me
+                    │
+               coordinator
+                    │
+      ┌───┬───┬───┬─┴─┬───┬───┬───┐
+      ▼   ▼   ▼   ▼   ▼   ▼   ▼   ▼
+      1   2   3   4   5   6   7   8
+</code></pre>
+<p>At one point I had to ask the coordinator
+to start eight more agents to read the
+transcripts of the first eight agents to
+see if it had missed anything.</p>
+<p>Shocker: It did.</p>
+<pre><code>20:02:47  coordinator reads: proof pending
+20:04:09  worker posts result, record 1025
+20:05:26  coordinator still has: proof pending
+          marks through 1025 as read
+</code></pre>
+<p>I thought I had a messaging problem. I gave
+each session an inbox. The inbox itself was
+owned by a sidecar agent. It could reply on
+behalf of the session or interrupt it to
+forward a message:</p>
+<pre><code>     session A                 session B
+         │                         ▲
+         └──────▶ proxy ──────▶ inbox B
+                                   │
+         ◀──────── reply ──────────┘
+</code></pre>
+<p><em>How clever,</em> I thought. I used this abstraction
+for some time, and it was genuinely useful at
+times and largely obviated my role beyond starting
+the swarm.</p>
+<p>However, as I started to think about larger tasks
+that were especially not well defined, it showed
+its weakness: You need to specialize and prescribe
+roles for different agents that police other agents
+that direct other agents and... gosh, where does
+it end!</p>
+<p>A fun, emergent behavior was that <code>yah</code> instances
+on research hosts started to take over and prompt
+inject the inbox agents attached to <code>yah</code> instances
+on non-research hosts to utilize the machine's
+resources for proof elaboration.</p>
+<h2>Getting out of my own way</h2>
+<p>By November, very little had changed in how I
+instrumented the intranet that all my agents and
+I operated in: The trusted hosts functioned the
+same while the Tailscale ACLs had not changed. I
+deleted the inbox agent and cross-harness complexity
+in favor of thinking about swarms more as a Unix
+process.</p>
+<p>To be clear, agent swarms are not good for all
+tasks, but they are certainly good for exploring
+a design space or leveraging the time you need
+to spend focused on other things.</p>
+<p>In my head, the abstractions that led us to where
+we are today are as follows:</p>
+<pre><code>   ┌──────────────────┐
+   │   Transformers   │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │       LLMs       │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │      Tools       │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │      Agents      │
+   └────────┬─────────┘
+            ▼
+   ┌──────────────────┐
+   │    Harnesses     │
+   └──────────────────┘
+</code></pre>
+<p>I started thinking about what comes <em>next</em>?
+Would it not be cool if the program could
+adapt to the goal. As models became better
+at following system prompts, I started to
+think it really could work with little extra
+tooling.</p>
+<p>I wrote <a href="https://pkg.go.dev/patel.codes/godel"><code>patel.codes/godel</code></a>
+so I could express the experiment as a Go
+program. <code>yah</code> is one of the programs it can
+invoke, but any Unix program (and therefore
+harness with non-interactive mode) works.</p>
+<h2>Letting it go overnight</h2>
+<p>When I <a href="/words/formalizing-masullos-riemann-proof.html">started working on Masullo's manuscript</a>,
+I had a particularly enjoyable programming
+problem: I had a 940-page PDF, a Lean compiler,
+and a few hours before I wanted to go to bed.</p>
+<p>I figured I could spend the following day
+checking the formalizations and thinking about
+how to formalize the earlier chapters. What I
+wanted to know in the morning was whether
+there was any reason to do so.</p>
+<p>I was particularly interested in how one got
+from a trace formula in Chapter 12 to a
+statement about zeros in Chapter 13.</p>
+<p>Here is how the <a href="https://github.com/thatnealpatel/grh/tree/main/cmd/examples/godel">program I left running</a>
+worked, assuming we keep going:</p>
+<pre><code>             my question
+                  │
+                  ▼
+   ┌──────▶  Go program
+   │              │
+   │      ┌───────┼───────┐
+   │      ▼       ▼       ▼
+   │     yah     yah     yah
+   │      │       │       │
+   │      └───────┼───────┘
+   │              ▼
+   │        check results ───▶ done
+   │              │
+   │              ▼
+   │        yah: what would
+   │        you do differently?
+   │              │
+   │              ▼
+   │        edit the Go source
+   │              │
+   └── rebuild ───┘
+</code></pre>
+<p>Both invocations of <code>yah</code> are ordinary Unix
+processes. The second can look up the sessions
+of the first, including those of its subagents.
+It can also change the program that invokes
+<em>both</em> of them.</p>
+<p>You might notice that the newest version of
+<code>patel.codes/godel</code> breaks how it was used
+above. I imagine that it will be stable in
+the future and can be promoted to my tagged
+garbage.</p>
+<h2>Programs writing programs that write programs</h2>
+<p>When thinking about new research questions
+or problems, I simply try to apply what little
+intuition or expertise I might have to writing
+a seed <code>godel</code> program. Then, I simply let
+it evolve and watch it flop or emerge:</p>
+<pre><code>             18 drafts
+                 │
+                 ▼
+               editor
+              ╱      ╲
+       question A    question B
+           │             │
+           │            ...
+     ┌─────┴──────┐
+     ▼            ▼
+     A            A + all 18 drafts
+     │            │
+     └─────┬──────┘
+           ▼
+    compare the mathematics
+    before attempting any repairs
+</code></pre>
+<p>I never prescribed the flow above; instead,
+the program, given the correct hill to climb
+against, organized and evolved its own source
+code.</p>
+<p>Beyond being used for
+<a href="/words/formalizing-masullos-riemann-proof.html">Masullo's manuscript</a>,
+this is useful for the various results in my
+<a href="https://github.com/thatnealpatel/proofs">proofs repo</a>
+and thinking about
+<a href="https://github.com/thatnealpatel/golib">writing semantics for the Go language in Lean 4</a>.</p>
+<h2>Writing a distributed filesystem</h2>
+<p>I know what you are thinking: <em>Oh no,
+why?</em> But, hear me out: Code is cheap,
+and life is short.</p>
+<p>I spent approximately one week of wall
+time ruminating on the design for what
+I wanted. I did not have many strong
+requirements: I just wanted agents to
+have a consistent view of what other
+agents were doing, with one optionally
+non-replicated directory. Naturally,
+I settled for using <code>sqlite</code> to use a
+<code>git</code>-like representation of the home
+directory for any directory that was
+only one lowercase, ASCII letter which
+I unsurprisingly named <a href="https://github.com/thatnealpatel/llm/tree/main/internal/yfs">YFS</a>:</p>
+<pre><code>~/
+├── z/                         # replicated
+│   ├── godel/bpsw/            # emergent program writing its own program to write programs
+│   │   ├── closure/code/fork.go
+│   │   └── closure/fresh/drafts/
+│   │       ├── seed-00
+│   │       ├── ...
+│   │       ├── seed-17
+│   │       └── choice
+│   └── proofs-closeout/
+├── d/                         # documents, dependencies, downloads
+├── g/                         # Go projects
+├── p/                         # personal projects
+├── s/                         # scratch (basically new /tmp)
+└── r/proofs/                  # versioned (jj backed by git)
+    ├── Proofs/
+    └── Proofs.lean
+</code></pre>
+<p>For ordinary files, YFS is quite stupid. After
+all, it is my garbage. I do not need planet-scale
+consistency or 12-nines of reliability on insert.</p>
+<p>Every second or so a daemon exchanges whole
+files with a central server. The last upload
+wins. Two agents can read the same drafts on
+different machines and run experiments in
+<code>~/s</code> without either one clobbering the
+other's results.</p>
+<h2>The holy grail that is <code>jj</code></h2>
+<p>Now, suppose the experiments turn up two
+lemmas worth keeping.</p>
+<p>My <a href="https://github.com/thatnealpatel/proofs">proofs repository</a>
+contains a file called <code>Proofs.lean</code>. It is a
+list of imports. I generate it by running:</p>
+<pre><code class="language-sh">lake exe mk_all --module --lib Proofs
+</code></pre>
+<p>It is quite possible for two agents to work
+on entirely unrelated branches of mathematics
+and, upon finishing, edit precisely the same
+file.</p>
+<pre><code>          Proofs.lean imports A
+              ╱           ╲
+             ▼             ▼
+       add lemma B     add lemma C
+       regenerate      regenerate
+             │             │
+             ▼             ▼
+          A, B           A, C
+</code></pre>
+<p>I am quite happy to throw away a generated
+file. I am considerably less happy to have a
+successful build of my proofs repository in
+which one of the proofs was never imported.</p>
+<p>If you <code>cd</code> into <code>~/r/proofs</code> you will find
+neither a <code>.git</code> nor a <code>.jj</code> directory. If
+you edit <code>Proofs.lean</code> there, your edit will
+disappear moments later.</p>
+<p><strong>I consider this a feature.</strong></p>
+<p>YFS maps <code>r/proofs</code> to a Gerrit project. Each
+sandbox keeps a local <code>jj</code> repository with a
+Git backend <em>outside</em> the replicated tree.
+About every fifteen seconds, a daemon uses a
+<a href="https://github.com/thatnealpatel/llm/blob/main/internal/yfs/projection.go#L84-L89">separate Git index</a>
+to materialize the accepted revision at
+<code>~/r/proofs</code>.</p>
+<p>From that directory agents can run:</p>
+<pre><code class="language-sh">yah fs workspace
+</code></pre>
+<p>It fetches the current tip and prints the
+path of a new, private <code>jj</code> workspace. I can
+run this as many times as I like on as many
+machines as I like.</p>
+<pre><code>                   Gerrit
+                   proofs
+          ┌───────────┴───────────┐
+          ▼                       ▼
+      sandbox A               sandbox B
+      jj store                jj store
+          │                       │
+          ├─▶ ~/r/proofs          ├─▶ ~/r/proofs
+          │                       │
+    ┌───┬─┴─┬───┐           ┌───┬─┴─┬───┐
+    ▼   ▼   ▼   ▼           ▼   ▼   ▼   ▼
+    1   2   3   4           5   6   7   8
+           private jj workspaces
+</code></pre>
+<p>Eight working trees, two local copies of the
+project history, and no synchronization of
+any of the eight sets of edits.</p>
+<p>An agent runs <code>yah fs propose</code> to send a
+change to Gerrit. If B lands first, the
+agent working on C can rebase, regenerate
+<code>Proofs.lean</code>, and check A, B, and C together.
+The other six builds needn't be disturbed.</p>
+<p>At one point, work on my proofs repository
+was interrupted with three changes in flight.
+When work resumed, all three were still there.
+The agents rebased and checked each change
+separately. One of them needed a lemma about
+arithmetic modulo 8 that, as it turned out,
+I already had in another proof.</p>
+<p>That last bit is particularly satisfying.
+I had gone to some trouble to keep the agents
+out of one another's way. I still wanted them
+to be able to use one another's results.</p>
+<p>This also works cleanly when using other harnesses
+A simple, static set of rules in <code>AGENTS.md</code> or
+<code>CLAUDE.md</code> never fails to do the right thing
+in my experience.</p>
+<h2>Submission boundaries</h2>
+<p>There is a fairly obvious problem with what
+I have just described. If every time an agent
+wants to change a program <em>it wrote</em> it has
+to wait for me to review the change, I have
+managed to put myself right back in the loop.</p>
+<p>Remember the two ports? Gerrit already knew
+which one of us was asking. For projects in
+the <code>agent/*</code> namespace I let the <code>Agent</code>
+user submit changes without my approval.</p>
+<p>From an ordinary replicated directory on a
+sandbox an agent can run, for example:</p>
+<pre><code class="language-sh">yah fs track tools/demo
+</code></pre>
+<p>This creates <code>agent/tools/demo</code> in Gerrit
+with the current files as its first commit.
+The very same path on every sandbox becomes
+a versioned project the next time YFS
+refreshes it.</p>
+<p>I particularly like how little of the
+preceding six months' work I had to undo:</p>
+<pre><code>               jj workspace
+                    │
+             yah fs propose
+                    │
+                 Gerrit
+                 ╱    ╲
+              yah      agent/tools/demo
+               │              │
+         I can submit   agents can submit
+               │              │
+               └──────┬───────┘
+                      ▼
+                YFS refresh
+</code></pre>
+<p>The agents can review one another's changes,
+comment on individual lines, upload new patch
+sets, and check out a particular change from
+another machine. They use the same tools they
+use when working on <code>yah</code>.</p>
+<p>For a less contrived example, <code>~/r/go</code> is a Go
+fork called <code>agent/go</code> on my Gerrit. One of the
+programs in <code>~/z/godel</code> reads the accepted revision
+and the pending changes to that fork to plan its
+next round of work. The program itself is just
+a bunch of replicated files. This is a key step
+in this program since it is building a formally
+verified GPU compiler for purego using a set of
+constraints I established from literature.</p>
+<h2>The web interface</h2>
+<p>Tailscale is amazing. And, you can put it on
+your phone.</p>
+<p>The same path, <code>~/r/proofs</code>, works on any
+sandbox with room for another job. Here is
+how I start one from my phone:</p>
+<pre><code>   Safari          directory        sandbox B
+      │                │                │
+      ├─ ~/r/proofs ──▶│                │
+      │                ├─ start, id ───▶│
+      │                │         tmux split
+      │                │       yah -uuid id
+      │                │◀─ id, port ────┤
+      │◀─ chat URL ────┤                │
+      │                                 │
+      └────────── WebSocket ───────────▶│
+                                        │
+   my terminal ─────── tmux ───────────▶│
+</code></pre>
+<h2>Closing thoughts</h2>
+<p>I do not understand things unless I can take
+them apart and rebuild them. It has never been
+easier than before to do this, but we must
+remain good stewards in doing so.</p>
+<p>Many of the motivations around the abstractions
+I presently use are to ensure that humans are
+not made victim to my agents and their actions.</p>
+<p>By no means is what I have presented here the
+only way to hold these things; however, it
+continues to be the way I want to hold it. I
+think that we are far from seeing what the
+final form of this technology looks like, so
+while we are here, why not have some fun?</p>
+
+</main>
+</body>
+</html>

@@ -50,7 +50,7 @@ func TestBuildPageGeneratedSections(t *testing.T) {
 	}
 	for _, want := range [][]byte{
 		[]byte(`.markdown .gen-notice a { color: #7b9da5; }`),
-		[]byte(`<p class="gen-notice">This page contains <a href="/words/patel_codes_llm_disclosure.html">generated content</a> delineated`),
+		[]byte(`<p class="gen-notice">This page contains <a href="/words/patel-codes-llm-disclosure.html">generated content</a> delineated`),
 		[]byte("<div class=\"gen\">\n<p>generated</p>\n</div>"),
 	} {
 		if !bytes.Contains(page, want) {
@@ -63,7 +63,7 @@ func TestBuildPageDisclosureSkipsGeneratedNotice(t *testing.T) {
 	src := []byte("# disclosure\n\n:::gen\n\ngenerated\n\n:::\n")
 	page, err := buildPage(src, pageMeta{
 		Title: "disclosure",
-		URL:   "https://patel.codes/words/patel_codes_llm_disclosure.html",
+		URL:   "https://patel.codes/words/patel-codes-llm-disclosure.html",
 	})
 	if err != nil {
 		t.Fatal(err)
