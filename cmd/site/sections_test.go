@@ -114,7 +114,16 @@ func TestGenerateSectionPages(t *testing.T) {
 				}
 			}
 		}
-		for _, excluded := range []string{section.name + "-hidden.html", section.name + "-hidden.draft.html", "ignored.html", "ignored.txt", "nested.html", "nested.md"} {
+		for _, name := range []string{section.name + "-a-old.md", section.name + "-z-new.md"} {
+			src := readTestFile(t, filepath.Join(data, section.name, name))
+			if got := readTestFile(t, filepath.Join(gen, "words", name)); got != src {
+				t.Errorf("words/%s differs from source", name)
+			}
+		}
+		for _, excluded := range []string{
+			section.name + "-hidden.md", section.name + "-hidden.draft.md", "drafts/" + section.name + "-hidden.md",
+			section.name + "-hidden.html", section.name + "-hidden.draft.html", "ignored.html", "ignored.txt", "nested.html", "nested.md",
+		} {
 			if _, err := os.Stat(filepath.Join(gen, "words", excluded)); !os.IsNotExist(err) {
 				t.Errorf("unexpected output %s/%s: %v", section.name, excluded, err)
 			}

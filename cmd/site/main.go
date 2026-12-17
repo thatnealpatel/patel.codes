@@ -207,6 +207,9 @@ func generateSectionPages(data, gen string, section articleSection) error {
 		if !strings.HasSuffix(article.file, ".draft.md") {
 			meta.Previous = previous
 			previous = &article
+			if err := os.WriteFile(filepath.Join(sectionOutDir, article.file), src, 0o644); err != nil {
+				return err
+			}
 		}
 		html, err := buildPage(src, meta)
 		if err != nil {
