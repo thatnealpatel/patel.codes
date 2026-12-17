@@ -97,6 +97,26 @@ func TestMarkdownContentRenders(t *testing.T) {
 	}
 }
 
+func TestGalleryPreviews(t *testing.T) {
+	for slug, g := range galleryIndex {
+		wall, err := buildGalleryWall(g)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, name := range g.Images {
+			preview := "preview-" + name
+			if !strings.Contains(wall, `<a href="`+name+`"><img src="`+preview+`"`) {
+				t.Errorf("%s: missing preview linked to %s", slug, name)
+			}
+			for _, file := range []string{name, preview} {
+				if _, err := os.Stat(filepath.Join("../../data/galleries", slug, file)); err != nil {
+					t.Error(err)
+				}
+			}
+		}
+	}
+}
+
 func TestTemplatesUseSharedStylesheet(t *testing.T) {
 	css := string(siteStylesheet())
 	if !strings.HasPrefix(css, string(render.Stylesheet())) {

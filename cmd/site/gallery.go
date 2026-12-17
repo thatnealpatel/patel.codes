@@ -4,7 +4,7 @@ type gallery struct {
 	Title  string
 	Date   string
 	Grid   string
-	Images []string
+	Images []string // Originals in display order, each with a preview-<name> alongside it.
 }
 
 var galleryIndex = map[string]gallery{
