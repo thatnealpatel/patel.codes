@@ -49,7 +49,6 @@ func TestBuildPageGeneratedSections(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range [][]byte{
-		[]byte(`.markdown .gen-notice a { color: #7b9da5; }`),
 		[]byte(`<p class="gen-notice">This page contains <a href="/words/patel-codes-llm-disclosure.html">generated content</a> delineated`),
 		[]byte("<div class=\"gen\">\n<p>generated</p>\n</div>"),
 	} {
@@ -99,6 +98,16 @@ func TestMarkdownContentRenders(t *testing.T) {
 }
 
 func TestTemplatesUseSharedStylesheet(t *testing.T) {
+	css := string(siteStylesheet())
+	if !strings.HasPrefix(css, string(render.Stylesheet())) {
+		t.Error("shared stylesheet does not start with render styles")
+	}
+	for _, want := range []string{".markdown .gen-notice a", "color: #7b9da5;", ".image-grid"} {
+		if !strings.Contains(css, want) {
+			t.Errorf("shared stylesheet missing %q", want)
+		}
+	}
+
 	page, err := buildPage([]byte("# test\n\n```go\nx := 1 // comment\n```\n"), pageMeta{Title: "test"})
 	if err != nil {
 		t.Fatal(err)
@@ -109,14 +118,17 @@ func TestTemplatesUseSharedStylesheet(t *testing.T) {
 	}
 	for name, output := range map[string]string{"page": string(page), "gallery": wall} {
 		t.Run(name, func(t *testing.T) {
-			if !strings.Contains(output, "<style>\n"+string(render.Stylesheet())+"\n") {
-				t.Error("shared stylesheet is not embedded verbatim in style element")
+			if !strings.Contains(output, `<link rel="stylesheet" href="/static/site.css">`) {
+				t.Error("missing shared stylesheet link")
+			}
+			if strings.Contains(output, "<style>") {
+				t.Error("unexpected inline stylesheet")
 			}
 			if !strings.Contains(output, `<main class="markdown">`) || !strings.Contains(output, "</main>") {
 				t.Error("missing markdown main container")
 			}
 			for _, legacy := range []string{"PT Mono", "fonts.googleapis.com", "@import", "--paper", "--ink", "--accent", "--code", "--gen-bg", "--font-family", `class="cm"`, "pre code .cm"} {
-				if strings.Contains(output, legacy) {
+				if strings.Contains(output, legacy) || strings.Contains(css, legacy) {
 					t.Errorf("output contains legacy style or highlighting %q", legacy)
 				}
 			}

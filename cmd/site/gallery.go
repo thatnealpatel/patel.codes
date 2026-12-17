@@ -1,11 +1,10 @@
 package main
 
 type gallery struct {
-	Title   string
-	Date    string
-	Grid    string
-	GridCSS string
-	Images  []string
+	Title  string
+	Date   string
+	Grid   string
+	Images []string
 }
 
 var galleryIndex = map[string]gallery{
@@ -39,8 +38,7 @@ var galleryIndex = map[string]gallery{
 	},
 	"architecture-no2": {
 		Title: "architecture #2", Date: "2025-10-19", Grid: "1x1",
-		GridCSS: "repeat(auto-fit, minmax(calc(var(--page-width) / 4), 0.5fr))",
-		Images:  []string{"p3.jpg"},
+		Images: []string{"p3.jpg"},
 	},
 	"human-no1": {
 		Title: "human #1", Date: "2025-10-19", Grid: "3x3",

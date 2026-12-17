@@ -9,13 +9,20 @@ import (
 	"patel.codes/render"
 )
 
-//go:embed templates
-var templateFS embed.FS
-
 var (
-	pageTmpl    = template.Must(template.New("page.html").Funcs(template.FuncMap{"stylesheet": render.Stylesheet}).ParseFS(templateFS, "templates/page.html"))
-	galleryTmpl = template.Must(template.New("gallery.html").Funcs(template.FuncMap{"stylesheet": render.Stylesheet}).ParseFS(templateFS, "templates/gallery.html"))
+	//go:embed templates/*.html
+	templateFS embed.FS
+	templates  = template.Must(template.ParseFS(templateFS, "templates/*.html"))
+
+	//go:embed templates/site.css
+	siteCSS string
 )
+
+// siteStylesheet appends the site layout
+// to the render document styles.
+func siteStylesheet() []byte {
+	return []byte(string(render.Stylesheet()) + "\n" + siteCSS)
+}
 
 type pageMeta struct {
 	Title string
@@ -40,7 +47,7 @@ func buildPage(src []byte, meta pageMeta) ([]byte, error) {
 	}
 
 	var buf bytes.Buffer
-	err = pageTmpl.ExecuteTemplate(&buf, "page.html", struct {
+	err = templates.ExecuteTemplate(&buf, "page.html", struct {
 		Body template.HTML
 		OG   pageMeta
 	}{
@@ -112,25 +119,8 @@ func processGenSections(body string, skipNotice bool) string {
 }
 
 func buildGalleryWall(g gallery) (string, error) {
-	gridCSS := "repeat(auto-fit, minmax(calc(var(--page-width) / 4), 1fr))"
-	if g.GridCSS != "" {
-		gridCSS = g.GridCSS
-	}
-
 	var buf bytes.Buffer
-	err := galleryTmpl.ExecuteTemplate(&buf, "gallery.html", struct {
-		Title       string
-		Date        string
-		Grid        string
-		GridCSSAttr template.CSS
-		Images      []string
-	}{
-		Title:       g.Title,
-		Date:        g.Date,
-		Grid:        g.Grid,
-		GridCSSAttr: template.CSS(gridCSS),
-		Images:      g.Images,
-	})
+	err := templates.ExecuteTemplate(&buf, "gallery.html", g)
 	if err != nil {
 		return "", err
 	}

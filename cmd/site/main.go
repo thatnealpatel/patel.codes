@@ -109,6 +109,9 @@ func main() {
 	if err := cpdir(staticDir, staticOutDir); err != nil {
 		log.Fatal(err)
 	}
+	if err := os.WriteFile(filepath.Join(staticOutDir, "site.css"), siteStylesheet(), 0o644); err != nil {
+		log.Fatal(err)
+	}
 	fmt.Println("wrote gen/static/")
 
 	cp(filepath.Join(staticDir, "favicon.ico"), filepath.Join(gen, "favicon.ico"))
