@@ -4,14 +4,13 @@ type gallery struct {
 	Title   string
 	Date    string
 	Grid    string
-	Zoom    bool
 	GridCSS string
 	Images  []string
 }
 
 var galleryIndex = map[string]gallery{
 	"untitled-no1": {
-		Title: "untitled #1", Date: "2025-01-18", Grid: "3x3", Zoom: true,
+		Title: "untitled #1", Date: "2025-01-18", Grid: "3x3",
 		Images: []string{
 			"x-25n11-sharp.jpg", "x-dante-menu.jpg", "x-security-guards-xmas.jpg",
 			"x-nypd-pizza.jpg", "x-sehaj-punjabi-deli.jpg", "x-w4-station.jpg",
@@ -19,7 +18,7 @@ var galleryIndex = map[string]gallery{
 		},
 	},
 	"untitled-no2": {
-		Title: "untitled #2", Date: "2025-05-31", Grid: "3x3", Zoom: true,
+		Title: "untitled #2", Date: "2025-05-31", Grid: "3x3",
 		Images: []string{
 			"stealth.jpg", "22n10-hang-prints.jpg", "neal.jpg",
 			"blossom-1.jpg", "rebecca.jpg", "blossom-2.jpg",

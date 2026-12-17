@@ -122,14 +122,12 @@ func buildGalleryWall(g gallery) (string, error) {
 		Title       string
 		Date        string
 		Grid        string
-		Zoom        bool
 		GridCSSAttr template.CSS
 		Images      []string
 	}{
 		Title:       g.Title,
 		Date:        g.Date,
 		Grid:        g.Grid,
-		Zoom:        g.Zoom,
 		GridCSSAttr: template.CSS(gridCSS),
 		Images:      g.Images,
 	})

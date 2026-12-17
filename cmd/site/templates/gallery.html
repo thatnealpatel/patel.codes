@@ -19,24 +19,12 @@
 <h1>{{.Title}}</h1>
 <p>{{.Date}} <span class="home">[<a href="/">home</a>]</span></p>
 <br>
-<p>intended viewing grid: {{.Grid}}{{if .Zoom}} [<a id="zoomie">zoom</a>]{{end}}</p>
+<p>intended viewing grid: {{.Grid}}</p>
 <div class="image-grid">
 {{range .Images}}<a href="{{.}}"><img src="{{.}}" width="auto" height="auto" alt="{{.}}"></a>
 {{end}}</div>
 <br>
 <p>(c) 2025 neal patel</p>
 </main>
-<script>
-var z = document.getElementById("zoomie");
-if (z) z.onclick = function () {
-  if (document.body.style.zoom === "1.5") {
-    document.body.style.zoom = 1.0;
-    z.textContent = "zoom";
-  } else {
-    document.body.style.zoom = 1.5;
-    z.textContent = "unzoom";
-  }
-};
-</script>
 </body>
 </html>
