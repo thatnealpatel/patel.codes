@@ -13,17 +13,17 @@ var galleryIndex = map[string]gallery{
 	"untitled-no1": {
 		Title: "untitled #1", Date: "2025-01-18", Grid: "3x3", Zoom: true,
 		Images: []string{
-			"x-25n11-sharp.png", "x-dante-menu.png", "x-security-guards-xmas.png",
-			"x-nypd-pizza.png", "x-sehaj-punjabi-deli.png", "x-w4-station.png",
-			"x-w4-basketball.png", "x-stg-23n11-highline-overpass.png", "x-birds-7th-ave-xmas.png",
+			"x-25n11-sharp.jpg", "x-dante-menu.jpg", "x-security-guards-xmas.jpg",
+			"x-nypd-pizza.jpg", "x-sehaj-punjabi-deli.jpg", "x-w4-station.jpg",
+			"x-w4-basketball.jpg", "x-stg-23n11-highline-overpass.jpg", "x-birds-7th-ave-xmas.jpg",
 		},
 	},
 	"untitled-no2": {
 		Title: "untitled #2", Date: "2025-05-31", Grid: "3x3", Zoom: true,
 		Images: []string{
-			"stealth.png", "22n10-hang-prints.png", "neal.png",
-			"blossom-1.png", "rebecca.png", "blossom-2.png",
-			"fof-guy.png", "xstreet.png", "reena.png",
+			"stealth.jpg", "22n10-hang-prints.jpg", "neal.jpg",
+			"blossom-1.jpg", "rebecca.jpg", "blossom-2.jpg",
+			"fof-guy.jpg", "xstreet.jpg", "reena.jpg",
 		},
 	},
 	"untitled-no3": {

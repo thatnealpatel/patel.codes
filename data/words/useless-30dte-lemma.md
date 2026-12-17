@@ -79,7 +79,7 @@ Thus, $t=3$ is always presented $D_{-1}'$ while $t=4$ is always presented $D_{+1
 
 Using $0$ to indicate the current trading day, there exists a nice visual proof; make note of when $t=3$ (Thursday) is the current day $(0)$ and $t=4$ (Friday) is the current day $(0)$.
 
-![Calendar-based visual proof of written modular arithmetic proof](../static/useless-30dte-lemma-visual-proof.png)
+![Calendar-based visual proof of written modular arithmetic proof](../static/useless-30dte-lemma-visual-proof.jpg)
 
 ## Closing thoughts
 
